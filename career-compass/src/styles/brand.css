@@ -1,0 +1,149 @@
+/* ============================================================
+   DAMMIE OPTIMUS SOLUTIONS — BRAND TOKENS (CSS Custom Properties)
+   Generated from Part 3 of the Web Brand Kit (DTCG 2025.10)
+   ============================================================ */
+
+:root {
+  /* ---- Surfaces ---------------------------------------------- */
+  --bg:            #020617;   /* page background — slate-950 */
+  --bg-2:          #0f172a;   /* raised: cards, inputs, nav  — slate-900 */
+  --bg-3:          #1e293b;   /* raised further: chips, code — slate-800 */
+  --border:        #1e293b;   /* default border                — slate-800 */
+  --border-soft:   #334155;   /* interactive / hover borders   — slate-700 */
+
+  /* ---- Text -------------------------------------------------- */
+  --text:          #f1f5f9;   /* primary                       — slate-100 */
+  --text-2:        #cbd5e1;   /* secondary, body copy          — slate-300 */
+  --text-3:        #94a3b8;   /* muted, meta, labels           — slate-400 */
+
+  /* ---- Brand ------------------------------------------------- */
+  --emerald:       #10b981;   /* emerald-500 — borders, glows  */
+  --cyan:          #06b6d4;   /* cyan-500    — borders, glows  */
+  --amber:         #f59e0b;   /* warnings                      */
+  --rose:          #f43f5e;   /* errors, destructive           */
+
+  /* Text-safe variants. Use THESE for coloured text, never the ones above. */
+  --emerald-ink:   #34d399;
+  --cyan-ink:      #22d3ee;
+  --amber-ink:     #fbbf24;
+  --rose-ink:      #fb7185;
+
+  /* The one gradient. */
+  --grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+
+  /* ---- Geometry ---------------------------------------------- */
+  --radius:         16px;   /* cards, sections */
+  --radius-control: 11px;   /* buttons, inputs */
+  --radius-chip:     8px;   /* chips, tags */
+  --radius-pill:  999px;    /* pills, avatars */
+  --border-w:     1.5px;
+
+  /* ---- Elevation --------------------------------------------- */
+  --shadow:       0 18px 40px -12px rgba(0, 0, 0, .6);
+  --shadow-glow:  0 18px 40px -12px rgba(16, 185, 129, .25);
+
+  /* ---- Type -------------------------------------------------- */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- Layout ------------------------------------------------ */
+  --page-max:     1240px;
+  --gutter:       22px;
+}
+
+/* ---- Light mode (token swap) --------------------------------- */
+html[data-theme="light"] {
+  --bg:          #eaeff5;
+  --bg-2:        #ffffff;
+  --bg-3:        #f1f5f9;
+  --border:      #cbd5e1;
+  --border-soft: #94a3b8;
+  --text:        #020617;
+  --text-2:      #1e293b;
+  --text-3:      #556070;
+
+  /* Accent ink gets DARKER in light mode (not lighter). */
+  --emerald-ink: #047857;
+  --cyan-ink:    #0e7490;
+  --amber-ink:   #b45309;
+  --rose-ink:    #be123c;
+}
+
+/* ---- Career Compass product-specific tokens ------------------ */
+:root {
+  /* Tier colours */
+  --tier-match:      #10b981;
+  --tier-match-ink:  #34d399;
+  --tier-match-bg:   color-mix(in srgb, var(--emerald) 10%, transparent);
+
+  --tier-reach:      #f59e0b;
+  --tier-reach-ink:  #fbbf24;
+  --tier-reach-bg:   color-mix(in srgb, var(--amber) 10%, transparent);
+
+  --tier-safety:     #06b6d4;
+  --tier-safety-ink: #22d3ee;
+  --tier-safety-bg:  color-mix(in srgb, var(--cyan) 10%, transparent);
+
+  /* Track accent colours */
+  --track-science:      #06b6d4;
+  --track-commercial:   #f59e0b;
+  --track-arts:         #f43f5e;
+
+  --track-science-ink:      #22d3ee;
+  --track-commercial-ink:   #fbbf24;
+  --track-arts-ink:         #fb7185;
+}
+
+/* ---- Base styles --------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Ambient brand glow */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(760px 420px at 12% -8%, rgba(16,185,129,.14), transparent 62%),
+    radial-gradient(700px 400px at 92% 4%, rgba(6,182,212,.12), transparent 60%);
+}
+html[data-theme="light"] body::before {
+  background:
+    radial-gradient(760px 420px at 12% -8%, rgba(16,185,129,.13), transparent 62%),
+    radial-gradient(700px 400px at 92% 4%, rgba(6,182,212,.12), transparent 60%);
+}
+
+/* Content above glow */
+.wrap { position: relative; z-index: 1; }
+
+/* Links */
+a { color: var(--cyan-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Monospace utility */
+.mono { font-family: var(--font-mono); }
+
+/* Reading progress bar */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--grad); z-index: 60; transition: width .1s linear;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
