@@ -10,7 +10,7 @@ export function LandingPage() {
         {/* Trust badge */}
         <div className="mb-8 flex items-center justify-center gap-2">
           <span className="relative flex h-8 items-center">
-            <span className="absolute inset-0 bg-[var(--grad)] rounded-full opacity-20 blur" />
+            <span className="absolute inset-0 bg-gradient-brand rounded-full opacity-20 blur" />
             <Badge variant="match" className="gap-1.5">
               <Check className="h-3 w-3" />
               Independent Research · November 2026
@@ -23,7 +23,7 @@ export function LandingPage() {
           <span className="block text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--text)] leading-[1.1]">
             The Nigerian Career Compass
           </span>
-          <span className="block text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] bg-[var(--grad)] bg-clip-text text-transparent">
+          <span className="block text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-gradient-brand">
             Find Your Course in 60 Seconds
           </span>
         </h1>
@@ -77,7 +77,7 @@ export function LandingPage() {
           <div className="grid gap-8 sm:grid-cols-3">
             {/* Step 1 */}
             <article className="relative flex flex-col items-center text-center p-6">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--grad)] text-[var(--bg)] text-2xl font-extrabold">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-brand text-[var(--bg)] text-2xl font-extrabold">
                 1
               </div>
               <h3 className="mb-2 text-xl font-bold text-[var(--text)]">Enter Your WAEC Grades</h3>
@@ -88,7 +88,7 @@ export function LandingPage() {
 
             {/* Step 2 */}
             <article className="relative flex flex-col items-center text-center p-6">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--grad)] text-[var(--bg)] text-2xl font-extrabold">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-brand text-[var(--bg)] text-2xl font-extrabold">
                 2
               </div>
               <h3 className="mb-2 text-xl font-bold text-[var(--text)]">Set Preferences</h3>
@@ -99,7 +99,7 @@ export function LandingPage() {
 
             {/* Step 3 */}
             <article className="relative flex flex-col items-center text-center p-6">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--grad)] text-[var(--bg)] text-2xl font-extrabold">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-brand text-[var(--bg)] text-2xl font-extrabold">
                 3
               </div>
               <h3 className="mb-2 text-xl font-bold text-[var(--text)]">Get Tiered Results</h3>
@@ -147,7 +147,7 @@ export function LandingPage() {
               },
             ].map((item, i) => (
               <article key={i} className="p-6 bg-[var(--bg-2)] border border-[var(--border)] rounded-[var(--radius)] hover:border-[var(--emerald)] transition-colors">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--grad)] text-[var(--bg)]">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-[var(--bg)]">
                   {item.icon}
                 </div>
                 <h3 className="mb-2 text-lg font-bold text-[var(--text)]">{item.title}</h3>

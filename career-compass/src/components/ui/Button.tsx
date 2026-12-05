@@ -20,7 +20,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary: `
-        bg-[var(--grad)] text-[var(--bg)] shadow-[var(--shadow-glow)]
+        bg-gradient-brand text-[var(--bg)] shadow-[var(--shadow-glow)]
         hover:brightness-110
       `,
       secondary: `

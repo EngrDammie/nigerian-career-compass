@@ -94,6 +94,27 @@ html[data-theme="light"] {
   --track-arts-ink:         #fb7185;
 }
 
+/* ---- Gradient utility ---------------------------------------- */
+/* bg-[var(--grad)] sets background-color which cannot accept a
+   gradient. Use these classes instead. */
+.bg-gradient-brand {
+  background-image: var(--grad);
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  transition: background-position 0.3s ease;
+}
+.bg-gradient-brand:hover {
+  background-position: 100% 100%;
+}
+
+/* Gradient text — sets background-image + clips to text */
+.text-gradient-brand {
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ---- Base styles --------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
