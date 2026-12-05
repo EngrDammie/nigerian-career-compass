@@ -2,6 +2,7 @@
 
 > **Project:** Data-driven career guidance platform for Nigerian secondary school leavers  
 > **Stack:** React 18 + TypeScript + Vite, Tailwind CSS, Supabase (PostgreSQL + Auth + Edge Functions)  
+> **Hosting:** Cloudflare Pages (static + Functions)  
 > **Brand:** Dammie Optimus Design System (dark-native, emerald/cyan gradient)  
 > **Target Launch:** 8 weeks (MVP), 16 weeks (Phase 2), 28 weeks (Phase 3)
 
@@ -21,7 +22,7 @@
 | 1.4 | Configure Tailwind: `content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"]`, import `brand.css` | Dark/light works |
 | 1.5 | Create Supabase project; enable Auth (email + anon), Database, Edge Functions | Project dashboard ready |
 | 1.6 | Run Supabase migrations: `universities`, `courses` tables (see schema in research doc) | Tables created |
-| 1.7 | Set up Vercel project; connect GitHub; configure env vars (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) | Auto-deploy on push |
+| 1.7 | Set up Cloudflare Pages project; connect GitHub; configure build: `npm run build`, output: `dist`, env vars (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) | Auto-deploy on push |
 | 1.8 | Build layout shell: Header (logo + theme toggle), Main, Footer (using docs.css patterns) | Responsive shell |
 | 1.9 | Implement theme toggle (localStorage + `data-theme` on `<html>`) | Persists across sessions |
 | 1.10 | CI/CD: GitHub Actions → typecheck, lint, build, deploy preview | Green checks on PR |
@@ -220,7 +221,7 @@
 3. [ ] Initialise Vite + React + TS + Tailwind repo
 4. [ ] Copy brand tokens → `src/styles/brand.css`
 5. [ ] Build layout shell + theme toggle
-6. [ ] Deploy to Vercel; verify custom domain
+6. [ ] Deploy to Cloudflare Pages; verify custom domain
 7. [ ] Write IBASS ingestion script (start with CSV export from IBASS)
 8. [ ] Seed top 20 universities + 500 courses for smoke test
 
