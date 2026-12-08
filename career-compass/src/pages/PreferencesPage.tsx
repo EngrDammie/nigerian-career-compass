@@ -5,7 +5,8 @@ import { Select } from '@/components/ui/Select'
 import { Input } from '@/components/ui/Input'
 import { Badge } from '@/components/ui/Chip'
 import { cn } from '@/lib/utils'
-import { ChevronLeft, ChevronRight, MapPin, GraduationCap, HelpCircle, Info } from 'lucide-react'
+import { InfoTip } from '@/components/ui/InfoTip'
+import { ChevronLeft, ChevronRight, MapPin, GraduationCap, Info } from 'lucide-react'
 
 interface University {
   id: string
@@ -168,8 +169,9 @@ export function PreferencesPage() {
           <label className="text-sm font-semibold text-[var(--text-2)]">
             Preferred Universities <span className="text-[var(--rose)]">*</span>
           </label>
-          <HelpCircle
-            className="h-4 w-4 text-[var(--text-3)] cursor-help hover:text-[var(--emerald)] transition-colors"
+          <InfoTip
+            text="Tick every university you'd consider. We only show courses from the ones you pick, so more choices = more matches."
+            label="About preferred universities"
           />
         </div>
         <p className="text-xs text-[var(--text-3)] mb-3">
@@ -243,8 +245,9 @@ export function PreferencesPage() {
           <label className="text-sm font-semibold text-[var(--text-2)]">
             State of Origin <span className="text-[var(--rose)]">*</span>
           </label>
-          <HelpCircle
-            className="h-4 w-4 text-[var(--text-3)] cursor-help hover:text-[var(--emerald)] transition-colors"
+          <InfoTip
+            text="Where your family is from. It decides whether you qualify for catchment (35% quota) or ELDS (20% quota) admission advantages."
+            label="About state of origin"
           />
         </div>
         <p className="text-xs text-[var(--text-3)] mb-3">
@@ -277,9 +280,10 @@ export function PreferencesPage() {
             <div className="flex items-start gap-2 mb-2">
               <Info className="h-4 w-4 text-[var(--cyan-ink)] mt-0.5" />
               <span className="text-sm text-[var(--text-2)]">
+                <strong className="text-[var(--text)]">{stateOfOrigin}</strong>{' '}
                 {isELDSState
-                  ? `<strong>${stateOfOrigin}</strong> is an Educationally Less Developed State (ELDS).`
-                  : `<strong>${stateOfOrigin}</strong> is not an ELDS state.`}
+                  ? 'is an Educationally Less Developed State (ELDS).'
+                  : 'is not an ELDS state.'}
               </span>
             </div>
             {isELDSState && (
@@ -377,8 +381,9 @@ export function PreferencesPage() {
           <label className="text-sm font-semibold text-[var(--text-2)]">
             JAMB Score (Optional)
           </label>
-          <HelpCircle
-            className="h-4 w-4 text-[var(--text-3)] cursor-help hover:text-[var(--emerald)] transition-colors"
+          <InfoTip
+            text="Your UTME score out of 400, printed on your JAMB result slip. It is the single biggest factor in Nigerian admissions, so enter it if you have it."
+            label="About JAMB score"
           />
         </div>
         <p className="text-xs text-[var(--text-3)] mb-3">
@@ -403,8 +408,9 @@ export function PreferencesPage() {
           <label className="text-sm font-semibold text-[var(--text-2)]">
             Preferred Courses (Optional)
           </label>
-          <HelpCircle
-            className="h-4 w-4 text-[var(--text-3)] cursor-help hover:text-[var(--emerald)] transition-colors"
+          <InfoTip
+            text="Courses you're dreaming about. We boost similar courses to the top of your matches, so list as many as you like."
+            label="About preferred courses"
           />
         </div>
         <p className="text-xs text-[var(--text-3)] mb-3">
