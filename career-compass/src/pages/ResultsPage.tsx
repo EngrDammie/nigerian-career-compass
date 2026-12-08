@@ -323,7 +323,19 @@ function CourseCard({
   return (
     <Card className="overflow-hidden transition-all duration-200">
       {/* Collapsed view */}
-      <div className="p-4" onClick={onToggle}>
+      <div
+        className="p-4 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--emerald)]"
+        onClick={onToggle}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onToggle()
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        aria-expanded={isExpanded}
+      >
         <div className="flex items-start gap-4">
           <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-brand flex items-center justify-center text-[var(--bg)] text-xl font-extrabold">
             {index + 1}

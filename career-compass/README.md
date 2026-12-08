@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# Nigerian Career Compass
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Data-driven career guidance for Nigerian secondary school leavers. Enter your WAEC grades and JAMB score and get university courses tiered as **Good Fit / Stretch / Safe Bet**, with catchment and ELDS quota adjustments built in.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4 (brand tokens in `src/styles/brand.css`)
+- Matching engine in `src/lib/matching/` (pure TypeScript, unit-tested with Vitest)
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # dev server at http://localhost:5173
+npm test         # unit tests
+npm run build    # typecheck + production build into dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Pages
+
+| Route | What it does |
+|-------|--------------|
+| `/` | Landing page |
+| `/enter-grades` | WAEC grades entry (progressive disclosure, auto track detection) |
+| `/preferences` | Universities, state of origin (catchment/ELDS), JAMB score |
+| `/results` | Tiered course matches, cut-offs, career paths, PDF/WhatsApp/link sharing |
+
+Results can be shared as a link: the whole profile is encoded in the URL hash (`#p=...`), so no account or database is needed.
+
+## Deploying to Cloudflare Pages
+
+The repo root contains the app in the `career-compass/` subfolder, so when
+connecting the GitHub repo in the Cloudflare dashboard use:
+
+| Setting | Value |
+|---------|-------|
+| Framework preset | Vite (or None) |
+| Root directory | `career-compass` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variable | `NODE_VERSION` = `22` |
+
+SPA routing is handled by `public/_redirects` (`/* /index.html 200`), which is
+copied into `dist/` at build time.
+
+Alternatively, deploy manually without Git integration:
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name career-compass
+```
+
+## PWA
+
+The app ships a web manifest and a service worker (`public/sw.js`) for offline
+use. The service worker only registers in production builds.
