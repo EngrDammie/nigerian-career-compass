@@ -1,4 +1,4 @@
-import type { SelectHTMLAttributes } from 'react'
+import type { SelectHTMLAttributes, ReactNode } from 'react'
 import { forwardRef } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -9,7 +9,7 @@ interface SelectOption {
 }
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  label?: string
+  label?: string | ReactNode
   error?: string
   helperText?: string
   options: SelectOption[]
@@ -18,7 +18,7 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, label, error, helperText, options, placeholder, id, ...props }, ref) => {
-    const selectId = id || label?.toLowerCase().replace(/\s+/g, '-')
+    const selectId = id || (typeof label === 'string' ? label.toLowerCase().replace(/\s+/g, '-') : undefined)
 
     return (
       <div className="w-full">

@@ -93,7 +93,7 @@ export function LandingPage() {
               </div>
               <h3 className="mb-2 text-xl font-bold text-[var(--text)]">Set Preferences</h3>
               <p className="text-[var(--text-2)]">
-                Pick preferred universities, your state of origin (for catchment/ELDS), and optional JAMB score.
+                Pick your universities, state of origin (for catchment &amp; ELDS quota advantages), and optional JAMB score.
               </p>
             </article>
 
@@ -104,7 +104,7 @@ export function LandingPage() {
               </div>
               <h3 className="mb-2 text-xl font-bold text-[var(--text)]">Get Tiered Results</h3>
               <p className="text-[var(--text-2)]">
-                Match / Reach / Safety tiers with plain-English explanations. Compare courses, export PDF, share via WhatsApp.
+                <strong>Match</strong> (likely to get in) • <strong>Reach</strong> (stretch goal) • <strong>Safety</strong> (safe bet). Each course shows plain-English explanations and salary pathways.
               </p>
             </article>
           </div>

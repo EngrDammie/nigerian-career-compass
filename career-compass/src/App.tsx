@@ -1,8 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { ToastContainer, useToast } from '@/components/shared/Toast'
 import { LandingPage } from '@/pages/LandingPage'
+import { WAECEntryPage } from '@/pages/WAECEntryPage'
+import { PreferencesPage } from '@/pages/PreferencesPage'
+import { ResultsPage } from '@/pages/ResultsPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,9 +32,16 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
-        <PageContainer>
-          <LandingPage />
-        </PageContainer>
+        <BrowserRouter>
+          <PageContainer>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/enter-grades" element={<WAECEntryPage />} />
+              <Route path="/preferences" element={<PreferencesPage />} />
+              <Route path="/results" element={<ResultsPage />} />
+            </Routes>
+          </PageContainer>
+        </BrowserRouter>
       </ToastProvider>
     </QueryClientProvider>
   )
