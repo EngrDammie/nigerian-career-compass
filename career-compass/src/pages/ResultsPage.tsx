@@ -9,7 +9,6 @@ import { ChevronLeft, Download, Share2, ExternalLink, BookOpen, Briefcase, Trend
 import type { MatchedCourse, UserProfile } from '@/types'
 import { MOCK_COURSES } from '@/data/mock-courses'
 import { matchCourses } from '@/lib/matching'
-import { exportResultsPdf } from '@/lib/pdf/export'
 import { buildShareUrl, buildWhatsAppUrl, decodeProfile } from '@/lib/share/profile-link'
 
 export function ResultsPage() {
@@ -97,9 +96,11 @@ export function ResultsPage() {
     setTimeout(() => setToast(null), 3000)
   }
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!profile) return
     try {
+      // Load the PDF library on demand so it never weighs down the first page load.
+      const { exportResultsPdf } = await import('@/lib/pdf/export')
       exportResultsPdf(profile, matchedCourses)
       showToast('PDF downloaded!', 'success')
     } catch {

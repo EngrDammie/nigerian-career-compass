@@ -41,8 +41,8 @@ connecting the GitHub repo in the Cloudflare dashboard use:
 | Build output directory | `dist` |
 | Environment variable | `NODE_VERSION` = `22` |
 
-SPA routing is handled by `public/_redirects` (`/* /index.html 200`), which is
-copied into `dist/` at build time.
+SPA routing is handled by `not_found_handling: "single-page-application"` in
+`wrangler.jsonc`, so every route serves `index.html` for React Router.
 
 Alternatively, deploy manually without Git integration:
 
