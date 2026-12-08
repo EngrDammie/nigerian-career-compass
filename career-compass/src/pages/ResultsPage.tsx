@@ -5,10 +5,12 @@ import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Chip'
 import { ScoreRing } from '@/components/ui/ScoreRing'
 import { cn } from '@/lib/utils'
-import { ChevronLeft, Download, Share2, ExternalLink, BookOpen, Briefcase, TrendingUp, MapPin, GraduationCap } from 'lucide-react'
+import { ChevronLeft, Download, Share2, ExternalLink, BookOpen, Briefcase, TrendingUp, MapPin, GraduationCap, MessageCircle, Link2 } from 'lucide-react'
 import type { MatchedCourse, UserProfile } from '@/types'
 import { MOCK_COURSES } from '@/data/mock-courses'
 import { matchCourses } from '@/lib/matching'
+import { exportResultsPdf } from '@/lib/pdf/export'
+import { buildShareUrl, buildWhatsAppUrl, decodeProfile } from '@/lib/share/profile-link'
 
 export function ResultsPage() {
   const navigate = useNavigate()
@@ -22,37 +24,43 @@ export function ResultsPage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const savedGrades = sessionStorage.getItem('waecGrades')
-    const savedTrack = sessionStorage.getItem('detectedTrack')
-    const savedPrefs = sessionStorage.getItem('preferences')
+    // A shared link carries the whole profile in the URL hash.
+    const linkedProfile = decodeProfile(window.location.hash)
 
-    if (!savedGrades || !savedPrefs) {
-      navigate('/enter-grades')
-      return
-    }
+    let userProfile: UserProfile | null = linkedProfile
 
-    const waecGrades: Record<string, number> = {}
-    Object.entries(JSON.parse(savedGrades)).forEach(([k, v]) => {
-      waecGrades[k] = parseInt(v as string)
-    })
+    if (!userProfile) {
+      const savedGrades = sessionStorage.getItem('waecGrades')
+      const savedTrack = sessionStorage.getItem('detectedTrack')
+      const savedPrefs = sessionStorage.getItem('preferences')
 
-    const prefs = JSON.parse(savedPrefs)
+      if (!savedGrades || !savedPrefs) {
+        navigate('/enter-grades')
+        return
+      }
 
-    const userProfile: UserProfile = {
-      waecGrades,
-      track: (savedTrack as UserProfile['track']) || 'science',
-      jambScore: prefs.jambScore ?? null,
-      preferredUniversities: prefs.universities,
-      stateOfOrigin: prefs.stateOfOrigin,
-      isELDS: prefs.isELDS,
-      preferredCourses: prefs.preferredCourses,
+      const waecGrades: Record<string, number> = {}
+      Object.entries(JSON.parse(savedGrades)).forEach(([k, v]) => {
+        waecGrades[k] = parseInt(v as string)
+      })
+
+      const prefs = JSON.parse(savedPrefs)
+
+      userProfile = {
+        waecGrades,
+        track: (savedTrack as UserProfile['track']) || 'science',
+        jambScore: prefs.jambScore ?? null,
+        preferredUniversities: prefs.universities,
+        stateOfOrigin: prefs.stateOfOrigin,
+        isELDS: prefs.isELDS,
+        preferredCourses: prefs.preferredCourses,
+      }
     }
 
     setProfile(userProfile)
 
     // Run matching (see src/lib/matching)
     setMatchedCourses(matchCourses(MOCK_COURSES, userProfile))
-    setIsLoading(false)
     setIsLoading(false)
   }, [navigate])
 
@@ -90,22 +98,45 @@ export function ResultsPage() {
   }
 
   const handleDownload = () => {
-    showToast('PDF download coming soon!', 'success')
+    if (!profile) return
+    try {
+      exportResultsPdf(profile, matchedCourses)
+      showToast('PDF downloaded!', 'success')
+    } catch {
+      showToast('Could not create the PDF. Please try again.', 'error')
+    }
   }
 
   const handleShare = async () => {
+    if (!profile) return
+    const url = buildShareUrl(profile)
     if (navigator.share) {
       try {
         await navigator.share({
           title: 'My Career Compass Results',
           text: `Found ${matchedCourses.length} course matches`,
-          url: window.location.href,
+          url,
         })
         showToast('Shared successfully!', 'success')
       } catch {}
     } else {
-      navigator.clipboard.writeText(window.location.href)
+      await navigator.clipboard.writeText(url)
       showToast('Link copied to clipboard!', 'success')
+    }
+  }
+
+  const handleWhatsApp = () => {
+    if (!profile) return
+    window.open(buildWhatsAppUrl(profile, matchedCourses.length), '_blank', 'noopener')
+  }
+
+  const handleCopyLink = async () => {
+    if (!profile) return
+    try {
+      await navigator.clipboard.writeText(buildShareUrl(profile))
+      showToast('Link copied! Anyone with it can see your matches.', 'success')
+    } catch {
+      showToast('Could not copy the link.', 'error')
     }
   }
 
@@ -121,10 +152,18 @@ export function ResultsPage() {
             Based on your WAEC grades, JAMB score, and preferences
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" onClick={handleDownload} className="gap-1.5">
             <Download className="h-4 w-4" />
             PDF
+          </Button>
+          <Button variant="secondary" size="sm" onClick={handleWhatsApp} className="gap-1.5">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </Button>
+          <Button variant="secondary" size="sm" onClick={handleCopyLink} className="gap-1.5">
+            <Link2 className="h-4 w-4" />
+            Copy Link
           </Button>
           <Button variant="secondary" size="sm" onClick={handleShare} className="gap-1.5">
             <Share2 className="h-4 w-4" />
