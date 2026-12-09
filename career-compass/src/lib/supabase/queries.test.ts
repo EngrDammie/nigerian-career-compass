@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { fetchCourses, rowToCourse, type CourseRow } from './queries'
+import { afterEach, describe, it, expect, vi } from 'vitest'
+import { rowToCourse, type CourseRow } from './queries'
 import { MOCK_COURSES } from '@/data/mock-courses'
 
 const row: CourseRow = {
@@ -66,8 +66,19 @@ describe('rowToCourse', () => {
 })
 
 describe('fetchCourses', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  })
+
   it('falls back to the bundled catalogue when Supabase is not configured', async () => {
-    // No VITE_SUPABASE_* env vars in the test environment.
+    // Stub the env BEFORE importing, so the client module sees no credentials
+    // (a real .env may exist on a developer machine).
+    vi.stubEnv('VITE_SUPABASE_URL', '')
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', '')
+    vi.resetModules()
+
+    const { fetchCourses } = await import('./queries')
     const courses = await fetchCourses()
     expect(courses).toEqual(MOCK_COURSES)
   })

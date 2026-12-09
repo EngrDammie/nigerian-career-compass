@@ -65,8 +65,17 @@ export function ResultsPage() {
     let cancelled = false
     fetchCourses().then((courses) => {
       if (cancelled) return
+      const matched = matchCourses(courses, currentProfile)
       setCatalog(courses)
-      setMatchedCourses(matchCourses(courses, currentProfile))
+      setMatchedCourses(matched)
+
+      // Open on the first tier that actually has results, so an empty
+      // "Match" tab never greets the user when everything is, say, Safety.
+      const firstNonEmpty = (['match', 'reach', 'safety'] as const).find((tier) =>
+        matched.some((c) => c.tier === tier)
+      )
+      if (firstNonEmpty) setActiveTier(firstNonEmpty)
+
       setIsLoading(false)
     })
 
