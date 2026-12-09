@@ -3,6 +3,7 @@
     "id": "UNILAG",
     "name": "University of Lagos",
     "type": "federal",
+    "category": "university",
     "state": "Lagos",
     "catchmentStates": [
       "Lagos",
@@ -13,6 +14,7 @@
     "id": "UI",
     "name": "University of Ibadan",
     "type": "federal",
+    "category": "university",
     "state": "Oyo",
     "catchmentStates": [
       "Oyo",
@@ -25,6 +27,7 @@
     "id": "OAU",
     "name": "Obafemi Awolowo University",
     "type": "federal",
+    "category": "university",
     "state": "Osun",
     "catchmentStates": [
       "Osun",
@@ -37,6 +40,7 @@
     "id": "UNIBEN",
     "name": "University of Benin",
     "type": "federal",
+    "category": "university",
     "state": "Edo",
     "catchmentStates": [
       "Edo",
@@ -48,6 +52,7 @@
     "id": "UNN",
     "name": "University of Nigeria, Nsukka",
     "type": "federal",
+    "category": "university",
     "state": "Enugu",
     "catchmentStates": [
       "Enugu",
@@ -61,6 +66,7 @@
     "id": "ABU",
     "name": "Ahmadu Bello University",
     "type": "federal",
+    "category": "university",
     "state": "Kaduna",
     "catchmentStates": [
       "Kaduna",
@@ -76,6 +82,7 @@
     "id": "UNILORIN",
     "name": "University of Ilorin",
     "type": "federal",
+    "category": "university",
     "state": "Kwara",
     "catchmentStates": [
       "Kwara",
@@ -87,6 +94,7 @@
     "id": "FUTA",
     "name": "Federal University of Technology, Akure",
     "type": "federal",
+    "category": "university",
     "state": "Ondo",
     "catchmentStates": [
       "Ondo",
@@ -98,6 +106,7 @@
     "id": "FUTO",
     "name": "Federal University of Technology, Owerri",
     "type": "federal",
+    "category": "university",
     "state": "Imo",
     "catchmentStates": [
       "Imo",
@@ -109,6 +118,7 @@
     "id": "BUK",
     "name": "Bayero University Kano",
     "type": "federal",
+    "category": "university",
     "state": "Kano",
     "catchmentStates": [
       "Kano",
@@ -120,6 +130,7 @@
     "id": "UNICAL",
     "name": "University of Calabar",
     "type": "federal",
+    "category": "university",
     "state": "Cross River",
     "catchmentStates": [
       "Cross River",
@@ -130,6 +141,7 @@
     "id": "UNIPORT",
     "name": "University of Port Harcourt",
     "type": "federal",
+    "category": "university",
     "state": "Rivers",
     "catchmentStates": [
       "Rivers",
@@ -140,6 +152,7 @@
     "id": "LASU",
     "name": "Lagos State University",
     "type": "state",
+    "category": "university",
     "state": "Lagos",
     "catchmentStates": [
       "Lagos"
@@ -149,6 +162,7 @@
     "id": "OOU",
     "name": "Olabisi Onabanjo University",
     "type": "state",
+    "category": "university",
     "state": "Ogun",
     "catchmentStates": [
       "Ogun"
@@ -158,6 +172,7 @@
     "id": "EKSU",
     "name": "Ekiti State University",
     "type": "state",
+    "category": "university",
     "state": "Ekiti",
     "catchmentStates": [
       "Ekiti"
@@ -167,6 +182,7 @@
     "id": "AAU",
     "name": "Ambrose Alli University",
     "type": "state",
+    "category": "university",
     "state": "Edo",
     "catchmentStates": [
       "Edo"
@@ -176,6 +192,7 @@
     "id": "DELSU",
     "name": "Delta State University",
     "type": "state",
+    "category": "university",
     "state": "Delta",
     "catchmentStates": [
       "Delta"
@@ -185,6 +202,7 @@
     "id": "Babcock",
     "name": "Babcock University",
     "type": "private",
+    "category": "university",
     "state": "Ogun",
     "catchmentStates": []
   },
@@ -192,6 +210,7 @@
     "id": "Covenant",
     "name": "Covenant University",
     "type": "private",
+    "category": "university",
     "state": "Ogun",
     "catchmentStates": []
   },
@@ -199,6 +218,7 @@
     "id": "Afe",
     "name": "Afe Babalola University",
     "type": "private",
+    "category": "university",
     "state": "Ekiti",
     "catchmentStates": []
   }

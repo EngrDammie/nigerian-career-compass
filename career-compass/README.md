@@ -37,6 +37,7 @@ courses from a database instead:
 2. Run the migrations (SQL editor, or `supabase db push` if you use the CLI):
    - `supabase/migrations/001_universities.sql`
    - `supabase/migrations/002_courses.sql`
+   - `supabase/migrations/003_institution_categories.sql`
 3. Seed the data by pasting `supabase/seed.sql` into the SQL editor.
    Regenerate it any time with `npm run seed:export` (reads `src/data/`).
 4. Copy `.env.example` to `.env` and fill in the values from

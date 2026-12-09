@@ -18,7 +18,22 @@ function loadTs(relPath, exportName) {
   // Drop import lines and type-only declarations
   code = code.replace(/^import .*$/gm, '')
   code = code.replace(/(?:export )?interface \w+ \{[\s\S]*?\n\}/g, '')
-  code = code.replace(/^(?:export )?type \w+.*$/gm, '')
+
+  // Drop type aliases, including multi-line unions whose lines start with "|"
+  const kept = []
+  let inTypeAlias = false
+  for (const line of code.split('\n')) {
+    if (/^(?:export )?type \w+/.test(line)) {
+      inTypeAlias = true
+      continue
+    }
+    if (inTypeAlias) {
+      if (/^\s*\|/.test(line)) continue
+      inTypeAlias = false
+    }
+    kept.push(line)
+  }
+  code = kept.join('\n')
 
   // export const NAME: Type = ...  ->  const NAME = ...
   code = code.replace(/export const (\w+)(?:: [^=]+)? =/g, 'const $1 =')
@@ -42,16 +57,17 @@ const jsonb = (value) => `${q(JSON.stringify(value))}::jsonb`
 const universityValues = universities
   .map(
     (u) =>
-      `  (${q(u.id)}, ${q(u.name)}, ${q(u.type)}, ${q(u.state)}, ${textArray(u.catchmentStates)})`
+      `  (${q(u.id)}, ${q(u.name)}, ${q(u.type)}, ${q(u.category ?? 'university')}, ${q(u.state)}, ${textArray(u.catchmentStates)})`
   )
   .join(',\n')
 
 const universitiesSql = `
-insert into public.universities (id, name, type, state, catchment_states) values
+insert into public.universities (id, name, type, category, state, catchment_states) values
 ${universityValues}
 on conflict (id) do update set
   name = excluded.name,
   type = excluded.type,
+  category = excluded.category,
   state = excluded.state,
   catchment_states = excluded.catchment_states,
   updated_at = now();
