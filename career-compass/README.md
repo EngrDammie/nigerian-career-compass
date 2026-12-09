@@ -28,6 +28,29 @@ npm run build    # typecheck + production build into dist/
 
 Results can be shared as a link: the whole profile is encoded in the URL hash (`#p=...`), so no account or database is needed.
 
+## Supabase setup (real course data)
+
+The app works with zero configuration using bundled mock data. To serve
+courses from a database instead:
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run the migrations (SQL editor, or `supabase db push` if you use the CLI):
+   - `supabase/migrations/001_universities.sql`
+   - `supabase/migrations/002_courses.sql`
+3. Seed the data by pasting `supabase/seed.sql` into the SQL editor.
+   Regenerate it any time with `npm run seed:export` (reads `src/data/`).
+4. Copy `.env.example` to `.env` and fill in the values from
+   **Project Settings → API**:
+   ```
+   VITE_SUPABASE_URL=https://<project>.supabase.co
+   VITE_SUPABASE_ANON_KEY=<anon key>
+   ```
+5. Restart the dev server. Add the same two variables in the Cloudflare
+   dashboard before deploying.
+
+Both tables are public read-only (RLS allows `select` for everyone); writes
+happen through the SQL editor or a service-role key for now.
+
 ## Deploying to Cloudflare Pages
 
 The repo root contains the app in the `career-compass/` subfolder, so when

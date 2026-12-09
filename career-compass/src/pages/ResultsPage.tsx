@@ -6,9 +6,9 @@ import { Badge } from '@/components/ui/Chip'
 import { ScoreRing } from '@/components/ui/ScoreRing'
 import { cn } from '@/lib/utils'
 import { ChevronLeft, Download, Share2, ExternalLink, BookOpen, Briefcase, TrendingUp, MapPin, GraduationCap, MessageCircle, Link2 } from 'lucide-react'
-import type { MatchedCourse, UserProfile } from '@/types'
-import { MOCK_COURSES } from '@/data/mock-courses'
+import type { Course, MatchedCourse, UserProfile } from '@/types'
 import { matchCourses } from '@/lib/matching'
+import { fetchCourses } from '@/lib/supabase/queries'
 import { buildShareUrl, buildWhatsAppUrl, decodeProfile } from '@/lib/share/profile-link'
 
 export function ResultsPage() {
@@ -19,6 +19,7 @@ export function ResultsPage() {
 
   // Load profile from sessionStorage
   const [profile, setProfile] = useState<UserProfile | null>(null)
+  const [catalog, setCatalog] = useState<Course[]>([])
   const [matchedCourses, setMatchedCourses] = useState<MatchedCourse[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
@@ -56,11 +57,22 @@ export function ResultsPage() {
       }
     }
 
-    setProfile(userProfile)
+    const currentProfile = userProfile
+    setProfile(currentProfile)
 
-    // Run matching (see src/lib/matching)
-    setMatchedCourses(matchCourses(MOCK_COURSES, userProfile))
-    setIsLoading(false)
+    // Load the course catalogue (Supabase when configured, mock data otherwise)
+    // then run the matching engine (see src/lib/matching).
+    let cancelled = false
+    fetchCourses().then((courses) => {
+      if (cancelled) return
+      setCatalog(courses)
+      setMatchedCourses(matchCourses(courses, currentProfile))
+      setIsLoading(false)
+    })
+
+    return () => {
+      cancelled = true
+    }
   }, [navigate])
 
   // Filter courses by tier
@@ -276,6 +288,7 @@ export function ResultsPage() {
               onToggle={() => setExpandedCourse(expandedCourse === course.id ? null : course.id)}
               profile={profile}
               onDownload={handleDownload}
+              catalog={catalog}
             />
           ))}
         </div>
@@ -305,6 +318,7 @@ function CourseCard({
   onToggle,
   profile,
   onDownload,
+  catalog,
 }: {
   course: MatchedCourse
   index: number
@@ -312,6 +326,7 @@ function CourseCard({
   onToggle: () => void
   profile: UserProfile
   onDownload: () => void
+  catalog: Course[]
 }) {
   const tierIcons: Record<'match' | 'reach' | 'safety', string> = {
     match: '✅',
@@ -520,7 +535,7 @@ function CourseCard({
                 </h4>
                 <div className="flex gap-3 overflow-x-auto pb-2">
                   {course.relatedCourseIds.slice(0, 5).map(relatedId => {
-                    const related = MOCK_COURSES.find(c => c.id === relatedId)
+                    const related = catalog.find(c => c.id === relatedId)
                     if (!related) return null
                     return (
                       <div key={related.id} className="flex-shrink-0 w-64 p-3 bg-[var(--bg-2)] border border-[var(--border)] rounded-[var(--radius)]">

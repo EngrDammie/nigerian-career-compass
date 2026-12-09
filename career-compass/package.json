@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "test": "vitest run",
     "test:watch": "vitest",
+    "seed:export": "node scripts/export-seed.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
