@@ -52,6 +52,25 @@ courses from a database instead:
 Both tables are public read-only (RLS allows `select` for everyone); writes
 happen through the SQL editor or a service-role key for now.
 
+### Adding catalogue data from official sources
+
+Bulk data lives in `data/sources/*.json` (see `jamb-brochure.example.json`
+for the format). Each file lists institutions and their programmes with
+UTME subjects, O'level requirements and an optional cut-off. `npm run
+seed:export` validates every file and merges it into `supabase/seed.sql`
+(same id = source data wins over bundled data).
+
+To crawl the JAMB IBASS brochure (institutions are paginated 20 per page),
+run the resume-capable scraper from a machine where the site loads:
+
+```bash
+node scripts/scrape-ibass.mjs --limit 20     # one page worth
+node scripts/scrape-ibass.mjs                # continue until done
+```
+
+It stores rendered pages in `data/raw/ibass/pages/` and its crawl state in
+`data/raw/ibass/ledger.json`, so it can be stopped and restarted at any time.
+
 ## Deploying to Cloudflare Pages
 
 The repo root contains the app in the `career-compass/` subfolder, so when

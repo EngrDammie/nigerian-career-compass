@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Scraped source data (regenerate with scripts/scrape-ibass.mjs)
+data/raw

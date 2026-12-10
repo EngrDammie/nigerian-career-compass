@@ -29,7 +29,7 @@ export function calculateMatchScore(course: Course, profile: UserProfile): numbe
   }
 
   // JAMB score proximity (30%)
-  if (profile.jambScore && course.predictedCutoff) {
+  if (profile.jambScore && course.predictedCutoff.merit != null) {
     const diff = Math.abs(profile.jambScore - course.predictedCutoff.merit)
     const proximityScore = Math.max(0, 100 - diff * 0.5) // 200 diff = 0
     score += proximityScore * 0.3
@@ -59,7 +59,7 @@ export function calculateMatchScore(course: Course, profile: UserProfile): numbe
   }
 
   // Competitiveness penalty (5%)
-  if (course.predictedCutoff.merit > 280) score -= 10
+  if ((course.predictedCutoff.merit ?? 0) > 280) score -= 10
 
   return Math.max(0, Math.min(100, Math.round(score)))
 }

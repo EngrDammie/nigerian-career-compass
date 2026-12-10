@@ -464,8 +464,17 @@ function CourseCard({
               <div className="space-y-2">
                 <div className="p-3 bg-[var(--bg-2)] rounded-[var(--radius-control)]">
                   <div className="text-xs text-[var(--text-3)]">Merit cut-off (open to everyone)</div>
-                  <div className="text-2xl font-extrabold text-[var(--text)]">{course.predictedCutoff.merit}</div>
-                  <div className="text-xs text-[var(--text-3)]">Confidence: {Math.round(course.predictedCutoff.confidence * 100)}%</div>
+                  {course.predictedCutoff.merit != null ? (
+                    <>
+                      <div className="text-2xl font-extrabold text-[var(--text)]">{course.predictedCutoff.merit}</div>
+                      <div className="text-xs text-[var(--text-3)]">Confidence: {Math.round(course.predictedCutoff.confidence * 100)}%</div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-lg font-bold text-[var(--text-2)]">Not yet published</div>
+                      <div className="text-xs text-[var(--text-3)]">The university has not released a cut-off for this course yet. Your match is based on requirements only.</div>
+                    </>
+                  )}
                 </div>
                 {course.catchmentStates.length > 0 && (
                   <div className="p-3 bg-[var(--bg-2)] border border-[var(--cyan)]/20 rounded-[var(--radius-control)]">
@@ -476,7 +485,7 @@ function CourseCard({
                       </div>
                     </div>
                     <div className="text-xl font-bold text-[var(--cyan-ink)]">
-                      {course.predictedCutoff.merit - 20}
+                      {course.predictedCutoff.merit != null ? course.predictedCutoff.merit - 20 : 'Pending'}
                     </div>
                     <div className="text-xs text-[var(--cyan-ink)]">
                       ✓ You get -20 points off because {profile.stateOfOrigin} is a catchment state
@@ -492,7 +501,7 @@ function CourseCard({
                       </div>
                     </div>
                     <div className="text-xl font-bold text-[var(--emerald-ink)]">
-                      {course.predictedCutoff.merit - 30}
+                      {course.predictedCutoff.merit != null ? course.predictedCutoff.merit - 30 : 'Pending'}
                     </div>
                     <div className="text-xs text-[var(--emerald-ink)]">
                       ✓ You get -30 points off because you are from an ELDS state

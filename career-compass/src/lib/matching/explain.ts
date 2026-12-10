@@ -25,7 +25,7 @@ export function generateExplanation(
   }
 
   // JAMB
-  if (profile.jambScore && course.predictedCutoff) {
+  if (profile.jambScore && course.predictedCutoff.merit != null) {
     const isCatchment = course.catchmentStates.includes(profile.stateOfOrigin)
     const effectiveCutoff =
       course.predictedCutoff.merit -

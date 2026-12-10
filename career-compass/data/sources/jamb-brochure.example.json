@@ -1,0 +1,61 @@
+{
+  "session": "2026/2027",
+  "source": "JAMB IBASS brochure",
+  "institutions": [
+    {
+      "id": "UNILAG",
+      "name": "University of Lagos",
+      "type": "federal",
+      "category": "university",
+      "state": "Lagos",
+      "catchmentStates": ["Lagos", "Ogun"],
+      "programmes": [
+        {
+          "id": "MED-SUR-UNILAG",
+          "name": "Medicine and Surgery",
+          "faculty": "Clinical Sciences",
+          "track": "science",
+          "durationYears": 6,
+          "utmeSubjects": ["English", "Physics", "Chemistry", "Biology"],
+          "olevelRequirements": [
+            { "subject": "English", "minGrade": 6, "isMandatory": true },
+            { "subject": "Mathematics", "minGrade": 6, "isMandatory": true },
+            { "subject": "Physics", "minGrade": 6, "isMandatory": true },
+            { "subject": "Chemistry", "minGrade": 6, "isMandatory": true },
+            { "subject": "Biology", "minGrade": 6, "isMandatory": true }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "cbt",
+          "postUtmeWeight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "YABATECH",
+      "name": "Yaba College of Technology",
+      "type": "federal",
+      "category": "polytechnic",
+      "state": "Lagos",
+      "catchmentStates": [],
+      "programmes": [
+        {
+          "id": "ND-COMPSCI-YABATECH",
+          "name": "Computer Science (ND)",
+          "faculty": "Science",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": ["English", "Mathematics", "Physics", "Chemistry"],
+          "olevelRequirements": [
+            { "subject": "English", "minGrade": 6, "isMandatory": true },
+            { "subject": "Mathematics", "minGrade": 6, "isMandatory": true },
+            { "subject": "Physics", "minGrade": 6, "isMandatory": false },
+            { "subject": "Chemistry", "minGrade": 6, "isMandatory": false }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.3
+        }
+      ]
+    }
+  ]
+}

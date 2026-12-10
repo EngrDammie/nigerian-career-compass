@@ -19,7 +19,8 @@ export interface CutoffRecord {
 }
 
 export interface PredictedCutoff {
-  merit: number
+  /** null when no cut-off has been published yet for the course. */
+  merit: number | null
   confidence: number
   predictionDate: string
   modelVersion: string

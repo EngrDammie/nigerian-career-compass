@@ -1,6 +1,6 @@
 // Exports the app's seed data (universities + courses) to JSON and SQL
 // for Supabase. Usage: npm run seed:export
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -47,6 +47,107 @@ function loadTs(relPath, exportName) {
 const universities = loadTs('src/data/universities.ts', 'UNIVERSITIES')
 const courses = loadTs('src/data/mock-courses.ts', 'MOCK_COURSES')
 
+// ---- Brochure sources (data/sources/*.json) --------------------------
+// Extra catalogue data extracted from official sources (e.g. the JAMB
+// brochure). Files ending in .example.json are skipped. Entries here
+// override bundled data with the same id.
+
+const TRACKS = ['science', 'commercial', 'arts']
+
+function validateBrochure(data, file) {
+  const errors = []
+  if (!data.session) errors.push('missing "session"')
+  const instIds = new Set()
+  for (const inst of data.institutions ?? []) {
+    if (!inst.id) errors.push('institution without id')
+    if (instIds.has(inst.id)) errors.push(`duplicate institution id ${inst.id}`)
+    instIds.add(inst.id)
+    if (!inst.name) errors.push(`${inst.id}: missing name`)
+    if (!inst.state) errors.push(`${inst.id}: missing state`)
+    for (const p of inst.programmes ?? []) {
+      const where = `${inst.id}/${p.id ?? '(no id)'}`
+      if (!p.id || !p.name) errors.push(`${where}: missing id or name`)
+      if (!TRACKS.includes(p.track)) errors.push(`${where}: track must be one of ${TRACKS.join('/')}`)
+      if (!Array.isArray(p.utmeSubjects) || p.utmeSubjects.length === 0) errors.push(`${where}: utmeSubjects required`)
+      if (!(p.durationYears >= 2 && p.durationYears <= 7)) errors.push(`${where}: durationYears must be 2-7`)
+      if (p.cutoffMerit != null && (p.cutoffMerit < 0 || p.cutoffMerit > 400)) errors.push(`${where}: cutoffMerit must be 0-400 or null`)
+      for (const r of p.olevelRequirements ?? []) {
+        if (!r.subject) errors.push(`${where}: olevel requirement without subject`)
+        if (!(r.minGrade >= 1 && r.minGrade <= 9)) errors.push(`${where}: minGrade for ${r.subject} must be 1-9`)
+      }
+    }
+  }
+  if (errors.length > 0) {
+    console.error(`✗ Invalid brochure source: ${file}`)
+    for (const e of errors) console.error(`  - ${e}`)
+    process.exit(1)
+  }
+}
+
+function loadBrochureSources() {
+  const dir = join(root, 'data/sources')
+  if (!existsSync(dir)) return []
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json') && !f.endsWith('.example.json'))
+    .sort()
+    .map((file) => {
+      const data = JSON.parse(readFileSync(join(dir, file), 'utf8'))
+      validateBrochure(data, file)
+      return { file, data }
+    })
+}
+
+const brochureSources = loadBrochureSources()
+
+// Merge institutions (brochure entries override bundled ones by id).
+const mergedInstitutions = new Map(universities.map((u) => [u.id, u]))
+for (const { data } of brochureSources) {
+  for (const inst of data.institutions) {
+    const { programmes: _programmes, ...institution } = inst
+    mergedInstitutions.set(inst.id, { ...mergedInstitutions.get(inst.id), ...institution })
+  }
+}
+
+// Merge courses (brochure programmes override bundled ones by id).
+const mergedCourses = new Map(courses.map((c) => [c.id, c]))
+for (const { data } of brochureSources) {
+  for (const inst of data.institutions) {
+    for (const p of inst.programmes ?? []) {
+      mergedCourses.set(p.id, {
+        id: p.id,
+        universityId: inst.id,
+        name: p.name,
+        faculty: p.faculty ?? 'General',
+        track: p.track,
+        durationYears: p.durationYears,
+        utmeSubjects: p.utmeSubjects,
+        olevelRequirements: p.olevelRequirements ?? [],
+        cutoffHistory:
+          p.cutoffMerit != null
+            ? [{ year: data.session.split('/')[0], merit: p.cutoffMerit, source: data.source }]
+            : [],
+        predictedCutoff: {
+          merit: p.cutoffMerit ?? null,
+          confidence: p.cutoffMerit != null ? 0.6 : 0,
+          predictionDate: new Date().toISOString().slice(0, 10),
+          modelVersion: 'source',
+        },
+        postUtmeType: p.postUtmeType ?? 'screening',
+        postUtmeWeight: p.postUtmeWeight ?? 0.4,
+        catchmentStates: inst.catchmentStates ?? [],
+        isELDS: false,
+        careerPaths: [],
+        relatedCourseIds: [],
+        accreditationStatus: 'full',
+        sourceLabel: data.source,
+      })
+    }
+  }
+}
+
+const allInstitutions = [...mergedInstitutions.values()]
+const allCourses = [...mergedCourses.values()]
+
 // ---- SQL helpers ---------------------------------------------------
 const q = (value) => `'${String(value).replace(/'/g, "''")}'`
 const textArray = (values) =>
@@ -54,7 +155,7 @@ const textArray = (values) =>
 const jsonb = (value) => `${q(JSON.stringify(value))}::jsonb`
 
 // ---- Universities ---------------------------------------------------
-const universityValues = universities
+const universityValues = allInstitutions
   .map(
     (u) =>
       `  (${q(u.id)}, ${q(u.name)}, ${q(u.type)}, ${q(u.category ?? 'university')}, ${q(u.state)}, ${textArray(u.catchmentStates)})`
@@ -103,12 +204,12 @@ const courseRow = (c) =>
     q(c.accreditationStatus),
     q(SESSION),
     q(VERIFIED),
-    q('seed:mock-data'),
+    q(c.sourceLabel ?? 'seed:mock-data'),
   ].join(', ')})`
 
 const coursesSql = `
 insert into public.courses (${courseColumns.join(', ')}) values
-${courses.map(courseRow).join(',\n')}
+${allCourses.map(courseRow).join(',\n')}
 on conflict (id) do update set
 ${courseColumns
   .slice(1)
@@ -119,13 +220,13 @@ ${courseColumns
 
 // ---- Write outputs ----------------------------------------------------
 mkdirSync(join(root, 'supabase/seed'), { recursive: true })
-writeFileSync(join(root, 'supabase/seed/universities.json'), JSON.stringify(universities, null, 2) + '\n')
-writeFileSync(join(root, 'supabase/seed/courses.json'), JSON.stringify(courses, null, 2) + '\n')
+writeFileSync(join(root, 'supabase/seed/universities.json'), JSON.stringify(allInstitutions, null, 2) + '\n')
+writeFileSync(join(root, 'supabase/seed/courses.json'), JSON.stringify(allCourses, null, 2) + '\n')
 writeFileSync(
   join(root, 'supabase/seed.sql'),
   `-- Generated by scripts/export-seed.mjs — do not edit by hand.\n-- Run after the migrations, e.g. in the Supabase SQL editor.\n\n${universitiesSql}\n\n${coursesSql}\n`
 )
 
 console.log(
-  `Exported ${universities.length} universities and ${courses.length} courses to supabase/seed.sql`
+  `Exported ${allInstitutions.length} institutions and ${allCourses.length} courses to supabase/seed.sql`
 )

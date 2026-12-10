@@ -21,7 +21,7 @@ export function classifyTier(
   isCatchment: boolean,
   isELDS: boolean
 ): Tier {
-  if (!userJamb) return 'match'
+  if (!userJamb || predictedCutoff.merit == null) return 'match'
 
   const effectiveCutoff =
     predictedCutoff.merit -
