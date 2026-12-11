@@ -8,8 +8,7 @@
 // Output: data/raw/ibass/details/<slug>.json
 //   [{ course, directEntry, olevel, subjects }, ...]
 import { spawn } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const arg = (name) => {
@@ -29,7 +28,9 @@ const slug =
 const outDir = join(process.cwd(), 'data/raw/ibass/details')
 mkdirSync(outDir, { recursive: true })
 
-const profile = mkdtempSync(join(tmpdir(), 'chrome-details-'))
+// Persistent profile: caches the heavy app bundle between runs.
+const profile = join(process.cwd(), 'data/raw/ibass/chrome-profile')
+mkdirSync(profile, { recursive: true })
 const chrome = spawn(
   'google-chrome',
   [

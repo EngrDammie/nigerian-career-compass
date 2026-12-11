@@ -5,8 +5,7 @@
 // Usage: node scripts/ibass-listing.mjs
 // Output: data/raw/ibass/institutions.json
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -21,7 +20,10 @@ mkdirSync(OUT_DIR, { recursive: true })
 
 const names = existsSync(OUT_PATH) ? JSON.parse(readFileSync(OUT_PATH, 'utf8')) : {}
 
-const profile = mkdtempSync(join(tmpdir(), 'chrome-listing-'))
+// Persistent profile: the 1.2 MB app bundle is cached between runs, which
+// matters a lot on this slow connection.
+const profile = join(OUT_DIR, 'chrome-profile')
+mkdirSync(profile, { recursive: true })
 const chrome = spawn(
   'google-chrome',
   [
@@ -105,10 +107,8 @@ const CLICK_NEXT = `(() => {
 
 await send('Page.enable')
 await send('Runtime.enable')
-console.log(`→ navigating ${START_URL}`)
-await send('Page.navigate', { url: START_URL })
 
-const waitFor = async (expression, timeoutMs = 600_000) => {
+const waitFor = async (expression, timeoutMs = 720_000) => {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
     if (await evaluate(expression)) return true
@@ -117,12 +117,21 @@ const waitFor = async (expression, timeoutMs = 600_000) => {
   return false
 }
 
-if (!(await waitFor(`document.querySelector('a[href*="brochure-courses"]') !== null`))) {
-  console.log('✗ institution list never rendered')
+// The IBASS server is flaky: reload and try again before giving up.
+let listReady = false
+for (let attempt = 1; attempt <= 3 && !listReady; attempt++) {
+  console.log(`→ navigating ${START_URL} (attempt ${attempt}/3)`)
+  await send('Page.navigate', { url: START_URL })
+  listReady = await waitFor(`document.querySelector('a[href*="brochure-courses"]') !== null`)
+}
+
+if (!listReady) {
+  console.log('✗ institution list never rendered after 3 attempts')
   ws.close()
   chrome.kill()
   process.exit(1)
 }
+console.log('✓ institution list rendered')
 
 for (let pageNo = 1; pageNo <= MAX_PAGES; pageNo++) {
   const before = Object.keys(names).length
