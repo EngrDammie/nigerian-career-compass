@@ -2,7 +2,10 @@
 // resume ledger, so it can be stopped and restarted at any time.
 //
 // Usage:
-//   node scripts/scrape-ibass.mjs [--limit N] [--timeout-ms MS]
+//   node scripts/scrape-ibass.mjs [--limit N] [--timeout-ms MS] [--ids A-B]
+//
+// --ids seeds /brochure-courses?id=N for every N in the range, which covers
+// the whole brochure even though its pagination has no crawlable links.
 //
 // Output:
 //   data/raw/ibass/ledger.json     - crawl state (seen + pending URLs)
@@ -33,6 +36,18 @@ const ledger = existsSync(LEDGER_PATH)
   ? JSON.parse(readFileSync(LEDGER_PATH, 'utf8'))
   : { seen: {}, pending: [START_URL] }
 ledger.attempts ??= {}
+
+// Migrate legacy entries: decode HTML entities and drop the display-only
+// `school` param so each institution has exactly one canonical URL.
+ledger.pending = [
+  ...new Set(
+    ledger.pending.map((u) =>
+      u
+        .replace(/&amp;/g, '&')
+        .replace(/(\/brochure-courses\?id=\d+)&school=[^&#]*/, '$1')
+    )
+  ),
+]
 
 const MAX_ATTEMPTS = 3
 
@@ -72,6 +87,29 @@ function render(url) {
   })
 }
 
+const decodeEntities = (value) =>
+  value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+
+/**
+ * Normalise a URL to its canonical crawl key.
+ * The `school` query param on brochure-courses is only a display label,
+ * so `?id=7&school=...` and `?id=7` are the same page.
+ */
+function canonicalUrl(raw, baseUrl) {
+  const url = new URL(decodeEntities(raw), baseUrl)
+  if (url.host !== HOST) return null
+
+  const id = url.pathname === '/brochure-courses' && url.searchParams.get('id')
+  if (id) return `${url.origin}/brochure-courses?id=${id}`
+
+  return url.origin + url.pathname + url.search
+}
+
 /** Extract hrefs from rendered HTML, resolved against the page URL. */
 function extractLinks(html, baseUrl) {
   const links = []
@@ -79,9 +117,9 @@ function extractLinks(html, baseUrl) {
   let m
   while ((m = re.exec(html))) {
     try {
-      const url = new URL(m[1], baseUrl)
-      if (url.host !== HOST) continue
-      links.push(url.origin + url.pathname + url.search)
+      const url = canonicalUrl(m[1], baseUrl)
+      // Stay inside the brochure section; skip nav/marketing pages.
+      if (url && new URL(url).pathname.startsWith('/brochure')) links.push(url)
     } catch {
       // ignore malformed hrefs
     }
@@ -98,6 +136,27 @@ function enqueue(links) {
     added++
   }
   return added
+}
+
+// The institution list paginates with JS-only buttons (no hrefs), so the
+// crawler cannot discover pages 2..N by following links. Every institution
+// is individually addressable instead: /brochure-courses?id=N. Seed an id
+// range with --ids A-B to cover the whole brochure without pagination.
+const idsArg = process.argv.indexOf('--ids')
+if (idsArg > -1) {
+  const [from, to] = (process.argv[idsArg + 1] ?? '').split('-').map(Number)
+  if (Number.isFinite(from) && Number.isFinite(to)) {
+    const seeded = enqueue(
+      Array.from(
+        { length: to - from + 1 },
+        (_, i) => `https://${HOST}/brochure-courses?id=${from + i}`
+      )
+    )
+    console.log(`Seeded ${seeded} institution URLs (ids ${from}-${to})`)
+  } else {
+    console.error('--ids expects a range like 1-2000')
+    process.exit(1)
+  }
 }
 
 let fetched = 0
