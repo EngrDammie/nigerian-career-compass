@@ -20,7 +20,7 @@ const arg = (name) => {
 const URL_ARG = arg('--url') ?? 'https://ibass.jamb.gov.ng/brochure-courses?id=1'
 const PORT = 9335
 const READY_TIMEOUT_MS = 600_000
-const CLICK_WAIT_MS = 3500
+const ROW_WAIT_MS = 25_000
 const MAX_LIST_PAGES = 40
 
 const slug =
@@ -156,7 +156,32 @@ if (!ready) {
 }
 console.log('✓ programme list rendered')
 
+// Counts detail rows and how many already have requirement text.
+const ROW_STATE = `(() => {
+  let total = 0
+  let filled = 0
+  for (const table of document.querySelectorAll('table')) {
+    if (!/level requirements/i.test(table.querySelector('thead')?.innerText ?? '')) continue
+    for (const tr of table.querySelectorAll('tbody tr')) {
+      const tds = [...tr.querySelectorAll('td')]
+      if (tds.length < 4) continue
+      total++
+      if (tds[2].innerText.trim() || tds[3].innerText.trim()) filled++
+    }
+  }
+  return { total, filled }
+})()`
+
+// Keeps the best (most complete) row per course name.
 const collected = new Map()
+const mergeRows = (rows) => {
+  for (const row of rows ?? []) {
+    const existing = collected.get(row.course)
+    const score = (r) => (r.olevel ? 1 : 0) + (r.subjects ? 1 : 0)
+    if (!existing || score(row) > score(existing)) collected.set(row.course, row)
+  }
+}
+
 let noProgressPages = 0
 
 for (let listPage = 1; listPage <= MAX_LIST_PAGES; listPage++) {
@@ -166,11 +191,16 @@ for (let listPage = 1; listPage <= MAX_LIST_PAGES; listPage++) {
   for (let n = 0; n < 60; n++) {
     const clicked = await evaluate(CLICK_NEXT_BUTTON)
     if (!clicked) break
-    await sleep(CLICK_WAIT_MS)
-    for (const row of (await evaluate(EXTRACT_ROWS)) ?? []) {
-      const key = `${row.course}::${row.olevel}`
-      if (!collected.has(key)) collected.set(key, row)
+
+    // Wait for the slow server to fill in this row's requirements.
+    const deadline = Date.now() + ROW_WAIT_MS
+    while (Date.now() < deadline) {
+      const { total, filled } = (await evaluate(ROW_STATE)) ?? { total: 0, filled: 0 }
+      if (total > 0 && filled === total) break
+      await sleep(2000)
     }
+
+    mergeRows(await evaluate(EXTRACT_ROWS))
     await evaluate(CLOSE_DETAILS)
     await sleep(1200)
   }
