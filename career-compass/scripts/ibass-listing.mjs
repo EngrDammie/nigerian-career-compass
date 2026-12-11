@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(root, 'data/raw/ibass')
 const OUT_PATH = join(OUT_DIR, 'institutions.json')
-const START_URL = 'https://ibass.jamb.gov.ng/brochure-by-institution'
+const START_URL =
+  process.env.IBASS_START_URL ?? 'https://ibass.jamb.gov.ng/brochure-by-institution'
 const PORT = 9336
 const MAX_PAGES = 120
 
@@ -22,7 +23,7 @@ const names = existsSync(OUT_PATH) ? JSON.parse(readFileSync(OUT_PATH, 'utf8')) 
 
 // Persistent profile: the 1.2 MB app bundle is cached between runs, which
 // matters a lot on this slow connection.
-const profile = join(OUT_DIR, 'chrome-profile')
+const profile = join(OUT_DIR, 'chrome-profile-listing')
 mkdirSync(profile, { recursive: true })
 const chrome = spawn(
   'google-chrome',

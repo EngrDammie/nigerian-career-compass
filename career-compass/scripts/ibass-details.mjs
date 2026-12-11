@@ -29,7 +29,7 @@ const outDir = join(process.cwd(), 'data/raw/ibass/details')
 mkdirSync(outDir, { recursive: true })
 
 // Persistent profile: caches the heavy app bundle between runs.
-const profile = join(process.cwd(), 'data/raw/ibass/chrome-profile')
+const profile = join(process.cwd(), 'data/raw/ibass/chrome-profile-details')
 mkdirSync(profile, { recursive: true })
 const chrome = spawn(
   'google-chrome',
