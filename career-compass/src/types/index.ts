@@ -51,7 +51,7 @@ export interface Course {
   isELDS: boolean
   careerPaths: CareerPath[]
   relatedCourseIds: string[]
-  accreditationStatus: 'full' | 'interim' | 'denied'
+  accreditationStatus: 'full' | 'interim' | 'denied' | 'unknown'
 }
 
 export interface UserProfile {

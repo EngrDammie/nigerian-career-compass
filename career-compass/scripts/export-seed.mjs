@@ -138,7 +138,7 @@ for (const { data } of brochureSources) {
         isELDS: false,
         careerPaths: [],
         relatedCourseIds: [],
-        accreditationStatus: 'full',
+        accreditationStatus: 'unknown',
         sourceLabel: data.source,
       })
     }

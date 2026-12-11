@@ -381,11 +381,15 @@ function CourseCard({
                   🎓 ELDS advantage
                 </Badge>
               )}
-              {course.accreditationStatus !== 'full' && (
+              {course.accreditationStatus === 'unknown' ? (
+                <Badge variant="safety" className="text-xs whitespace-nowrap">
+                  ℹ️ Accreditation not verified
+                </Badge>
+              ) : course.accreditationStatus !== 'full' ? (
                 <Badge variant="reach" className="text-xs whitespace-nowrap">
                   ⚠️ {course.accreditationStatus} accreditation
                 </Badge>
-              )}
+              ) : null}
             </div>
             <p className="text-sm text-[var(--text-2)] mb-2">
               {course.university} • {course.faculty} • {course.durationYears} years
