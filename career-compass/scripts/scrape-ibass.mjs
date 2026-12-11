@@ -32,6 +32,9 @@ mkdirSync(PAGES_DIR, { recursive: true })
 const ledger = existsSync(LEDGER_PATH)
   ? JSON.parse(readFileSync(LEDGER_PATH, 'utf8'))
   : { seen: {}, pending: [START_URL] }
+ledger.attempts ??= {}
+
+const MAX_ATTEMPTS = 3
 
 if (ledger.pending.length === 0 && Object.keys(ledger.seen).length === 0) {
   ledger.pending.push(START_URL)
@@ -106,8 +109,14 @@ while (ledger.pending.length > 0 && fetched < LIMIT) {
   const html = await render(url)
 
   if (!html) {
-    ledger.seen[url] = 'failed'
-    console.log(`  ✗ failed/timed out`)
+    ledger.attempts[url] = (ledger.attempts[url] ?? 0) + 1
+    if (ledger.attempts[url] < MAX_ATTEMPTS) {
+      ledger.pending.push(url)
+      console.log(`  ✗ failed/timed out (attempt ${ledger.attempts[url]}/${MAX_ATTEMPTS}, will retry)`)
+    } else {
+      ledger.seen[url] = 'failed'
+      console.log(`  ✗ failed/timed out after ${MAX_ATTEMPTS} attempts, giving up`)
+    }
   } else {
     writeFileSync(join(PAGES_DIR, slug(url) + '.html'), html)
     ledger.seen[url] = 'fetched'
