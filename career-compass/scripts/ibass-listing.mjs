@@ -149,7 +149,7 @@ for (let pageNo = 1; pageNo <= MAX_PAGES; pageNo++) {
     break
   }
 
-  // Wait until the list actually changes.
+  // Wait until the list actually changes (the server can take minutes).
   const changed = await waitFor(
     `(() => {
       const a = document.querySelector('a[href*="brochure-courses"]')
@@ -157,7 +157,7 @@ for (let pageNo = 1; pageNo <= MAX_PAGES; pageNo++) {
       const u = new URL(a.href)
       return u.searchParams.get('id') !== ${JSON.stringify(firstId)}
     })()`,
-    180_000
+    600_000
   )
   if (!changed) {
     console.log('  ✗ list did not change after Next - stopping')
