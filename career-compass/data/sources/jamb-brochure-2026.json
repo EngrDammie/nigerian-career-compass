@@ -13,7 +13,7 @@
         {
           "id": "MASS-COMMUNICATION-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Mass Communication",
-          "faculty": "General",
+          "faculty": "Communication",
           "track": "arts",
           "durationYears": 2,
           "utmeSubjects": [
@@ -45,7 +45,7 @@
         {
           "id": "ACCOUNTANCY-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Accountancy",
-          "faculty": "General",
+          "faculty": "Management Sciences",
           "track": "commercial",
           "durationYears": 2,
           "utmeSubjects": [
@@ -82,7 +82,7 @@
         {
           "id": "BANKING-FINANCE-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Banking & Finance",
-          "faculty": "General",
+          "faculty": "Management Sciences",
           "track": "commercial",
           "durationYears": 2,
           "utmeSubjects": [
@@ -121,7 +121,7 @@
         {
           "id": "BUSINESS-ADMINISTRATION-MANAGEMENT-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Business Administration & Management",
-          "faculty": "General",
+          "faculty": "Management Sciences",
           "track": "commercial",
           "durationYears": 2,
           "utmeSubjects": [
@@ -158,7 +158,7 @@
         {
           "id": "SCIENCE-LABORATORY-TECHNOLOGY-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Science Laboratory Technology",
-          "faculty": "General",
+          "faculty": "Science",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -189,7 +189,7 @@
         {
           "id": "STATISTICS-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Statistics",
-          "faculty": "General",
+          "faculty": "Science",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -227,7 +227,7 @@
         {
           "id": "URBAN-REGIONAL-PLANNING-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Urban & Regional Planning",
-          "faculty": "General",
+          "faculty": "Environmental Sciences",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -264,7 +264,7 @@
         {
           "id": "COMPUTER-SCIENCE-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Computer Science",
-          "faculty": "General",
+          "faculty": "Science",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -301,7 +301,7 @@
         {
           "id": "COMPUTER-ENGINEERING-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Computer Engineering",
-          "faculty": "General",
+          "faculty": "Engineering",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -340,7 +340,7 @@
         {
           "id": "ELECTRICAL-ELECTRONICS-ENGINEERING-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Electrical/electronics Engineering",
-          "faculty": "General",
+          "faculty": "Engineering",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -379,7 +379,7 @@
         {
           "id": "MARKETING-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Marketing",
-          "faculty": "General",
+          "faculty": "Management Sciences",
           "track": "commercial",
           "durationYears": 2,
           "utmeSubjects": [
@@ -416,7 +416,7 @@
         {
           "id": "QUANTITY-SURVEYING-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Quantity Surveying",
-          "faculty": "General",
+          "faculty": "Environmental Sciences",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -430,7 +430,7 @@
         {
           "id": "BUILDING-TECHNOLOGY-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Building Technology",
-          "faculty": "General",
+          "faculty": "Environmental Sciences",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -444,7 +444,7 @@
         {
           "id": "ARCHITECTURAL-TECHNOLOGY-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Architectural Technology",
-          "faculty": "General",
+          "faculty": "Environmental Sciences",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -458,7 +458,7 @@
         {
           "id": "ESTATE-MANAGEMENT-AND-VALUATION-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Estate Management And Valuation",
-          "faculty": "General",
+          "faculty": "Management Sciences",
           "track": "science",
           "durationYears": 2,
           "utmeSubjects": [
@@ -472,7 +472,7 @@
         {
           "id": "PUBLIC-ADMINISTRATION-ABRAHAM-ADESANYA-POLYTECHNIC",
           "name": "Public Administration",
-          "faculty": "General",
+          "faculty": "Management Sciences",
           "track": "commercial",
           "durationYears": 2,
           "utmeSubjects": [

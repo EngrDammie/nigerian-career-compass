@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DETAILS_DIR = join(root, 'data/raw/ibass/details')
 const LISTING_PAGE = join(root, 'data/raw/ibass/pages/brochure-by-institution.html')
+const INSTITUTIONS_JSON = join(root, 'data/raw/ibass/institutions.json')
 const OUT_PATH = join(root, 'data/sources/jamb-brochure-2026.json')
 
 const NIGERIAN_STATES = [
@@ -90,9 +91,19 @@ function institutionFromSchool(id, school) {
   return { id, name, type, category, state, catchmentStates: [] }
 }
 
-/** id -> school name from the saved institution listing page. */
+/**
+ * id -> school name. Prefers the full map from ibass-listing.mjs
+ * (institutions.json), falling back to the saved listing page.
+ */
 function loadSchoolNames() {
   const map = new Map()
+  if (existsSync(INSTITUTIONS_JSON)) {
+    const names = JSON.parse(readFileSync(INSTITUTIONS_JSON, 'utf8'))
+    for (const [id, school] of Object.entries(names)) {
+      if (school) map.set(Number(id), school)
+    }
+    return map
+  }
   if (!existsSync(LISTING_PAGE)) return map
   const html = readFileSync(LISTING_PAGE, 'utf8')
   const re = /brochure-courses\?id=(\d+)&(?:amp;)?school=([^"]+)"/gi
@@ -185,10 +196,35 @@ const slug = (value) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 40)
 
-function defaultDuration(category) {
-  if (category === 'polytechnic') return 2
-  if (category === 'college-of-education') return 3
+function defaultDuration(category, course) {
+  if (category === 'polytechnic') return 2 // National Diploma
+  if (category === 'college-of-education') return 3 // NCE
+  if (/medicine|surgery/i.test(course) && !/veterinary/i.test(course)) return 6
+  if (/pharmacy|nursing|law\b|engineering|architecture|quantity surveying/i.test(course)) return 5
+  if (/veterinary medicine/i.test(course)) return 6
   return 4
+}
+
+/** Faculty from the course name (the brochure rows do not include it). */
+function inferFaculty(course) {
+  if (/medicine|surgery|nursing|pharmacy|anatomy|physiology|medical|health|radiography|physiotherapy|dentistry/i.test(course)) {
+    return 'Health Sciences'
+  }
+  if (/engineering/i.test(course)) return 'Engineering'
+  if (/computer|statistics|physics|chemistry|biology|microbiology|mathematics|science|laboratory|geology|biochemistry/i.test(course)) {
+    return 'Science'
+  }
+  if (/account|banking|business|marketing|insurance|administration|management|office|secretarial|finance|public administration|estate management/i.test(course)) {
+    return 'Management Sciences'
+  }
+  if (/law\b/i.test(course)) return 'Law'
+  if (/mass comm|journalism|communication/i.test(course)) return 'Communication'
+  if (/architect|building|quantity surveying|urban|regional planning/i.test(course)) {
+    return 'Environmental Sciences'
+  }
+  if (/education/i.test(course)) return 'Education'
+  if (/agric/i.test(course)) return 'Agriculture'
+  return 'General'
 }
 
 // ---- Run -------------------------------------------------------------
@@ -233,9 +269,9 @@ for (const file of files.sort()) {
     programmes.push({
       id: `${slug(courseName)}-${institution.id}`,
       name: courseName,
-      faculty: 'General',
+      faculty: inferFaculty(courseName),
       track: inferTrack(namedSubjects, courseName),
-      durationYears: defaultDuration(institution.category),
+      durationYears: defaultDuration(institution.category, courseName),
       utmeSubjects: subjects,
       olevelRequirements: parseOlevel(row.olevel),
       cutoffMerit: null,
