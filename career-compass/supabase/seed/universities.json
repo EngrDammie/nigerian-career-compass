@@ -221,5 +221,13 @@
     "category": "university",
     "state": "Ekiti",
     "catchmentStates": []
+  },
+  {
+    "id": "ABRAHAM-ADESANYA-POLYTECHNIC",
+    "name": "Abraham Adesanya Polytechnic, Ijebu-igbo, Ogun State",
+    "type": "state",
+    "category": "polytechnic",
+    "state": "Ogun",
+    "catchmentStates": []
   }
 ]

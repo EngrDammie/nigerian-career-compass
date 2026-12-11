@@ -1,0 +1,489 @@
+{
+  "session": "2026/2027",
+  "source": "JAMB IBASS brochure",
+  "institutions": [
+    {
+      "id": "ABRAHAM-ADESANYA-POLYTECHNIC",
+      "name": "Abraham Adesanya Polytechnic, Ijebu-igbo, Ogun State",
+      "type": "state",
+      "category": "polytechnic",
+      "state": "Ogun",
+      "catchmentStates": [],
+      "programmes": [
+        {
+          "id": "MASS-COMMUNICATION-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Mass Communication",
+          "faculty": "General",
+          "track": "arts",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Any three (3) subjects from Arts/Social Science/Physical Science."
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in English Language and Mathematics and any three (3) other subjects from: History, Literature in English, Economics/Commerce, Fine Arts, Government, Biology Physics, Chemistry Basic Electricity Geography, Typewriting, Commerce/Principles of Accounting."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "ACCOUNTANCY-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Accountancy",
+          "faculty": "General",
+          "track": "commercial",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Economics",
+            "Commerce",
+            "Financial Accounting",
+            "Government",
+            "Geography"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in English Language not Literature in English and Mathematics and any three (3) subjects from the following Economics/Commerce, Business Methods, Principles of Accounts, Literature in English Geography Office Practice Government, Biology/Agricultural Science, Chemistry, Physics, History/Government Typewriting Shorthand"
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "BANKING-FINANCE-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Banking & Finance",
+          "faculty": "General",
+          "track": "commercial",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Economics",
+            "Commerce",
+            "Financial Accounting",
+            "Government",
+            "Geography",
+            "History",
+            "Mathematics and any two (2) of Economics, Geography, History, Government, Commerce or Principles of Accounts."
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in English Language (not Literature in English) and Mathematics and any three (3) subjects from the following: Economics/Commerce, Business Methods, Principles of Accounts, Literature in English Geography Office Practice Biology/Agricultural Science, Chemistry, Physics, History/Government Typewriting Shorthand"
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "BUSINESS-ADMINISTRATION-MANAGEMENT-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Business Administration & Management",
+          "faculty": "General",
+          "track": "commercial",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Economics",
+            "Commerce",
+            "Financial Accounting",
+            "Government",
+            "Geography"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in English Language, not Literature in English and Mathematics and any three (3) subjects from the following: Economics/Commerce, Business Methods, Principles of Accounts, Literature in English Geography Office Practice Biology/Agricultural Science, Chemistry, Physics, History/Government Typewriting Shorthand"
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "SCIENCE-LABORATORY-TECHNOLOGY-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Science Laboratory Technology",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Physics",
+            "Biology",
+            "Agricultural Science",
+            "Any three (3) of Mathematics, Biology/Agricultural Science or Physics"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in Mathematics and two (2) of Physics, Biology/Agricultural Science/Health Science, Chemistry, and two (2) other subjects from Technical Drawing, Metal or Wood Work, Basic Electricity, Geography, Further Mathematics, and Fine Arts. 'O' Level credit pass in each of the three (3) Basic Science subjects - Biology, Chemistry, Physics and a 'O' Level credit pass in English Language is compulsory."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "STATISTICS-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Statistics",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Economics",
+            "Commerce",
+            "Government",
+            "History",
+            "CRK",
+            "Any of the three (3): 1. Economics/ Commerce 2. History/Government 3. CRS/IS 4. Mathematics"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in Mathematics, Basic Science and any three (3) of the following: Economics, Geography, Government/History, Further Mathematics, Physics, Chemistry, Biology/Agricultural Science. English Language, Typewriting, 'O' Level credit passes in English Language and Physics are compulsory."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "URBAN-REGIONAL-PLANNING-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Urban & Regional Planning",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Geography"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Geography",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in Mathematics, Geography and three (3) other subjects from: English Language, Economics/Commerce, Fine Art/Technical Drawing, Further Mathematics, Chemistry, Physics, Biology/Agricultural Science, History/Government Business Methods/Bookkeeping and Principles of Accounting One of the three (3) subjects must be a basic science subject. At least a credit pass in English Language is compulsory."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "COMPUTER-SCIENCE-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Computer Science",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Physics",
+            "Chemistry",
+            "Economics",
+            "Geography",
+            "Mathematics and any two (2) of Geography, Physics, Economics or Chemistry."
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in Mathematics, a basic science and three (3) other subjects chosen from the following: Economics, Geography, Government/History, Further Mathematics, Physics, Chemistry, Biology/Agricultural Science. English Language, Typewriting, 'O' Level credit passes in English Language and Physics is compulsory."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "COMPUTER-ENGINEERING-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Computer Engineering",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Physics",
+            "Chemistry"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Physics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Chemistry",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in Mathematics, Physics and Chemistry and any two (2) subjects from: Biology/Agricultural Science Technical Drawing, Basic Electronics/Basic Electricity, Auto Mechanics, Metal Work, Woodwork (for Civil Engineering Tech.), Further Mathematics English Language, Geography, Economics/Commerce. For Marine Engineering and Industrial Safety &amp; Environmental Engineering a pass in Biology is required. 'O' Level credit pass in English Language is required."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "ELECTRICAL-ELECTRONICS-ENGINEERING-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Electrical/electronics Engineering",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Physics",
+            "Chemistry"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Physics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Chemistry",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) 'O' Level credit passes in Mathematics, Physics and Chemistry and any two (2) subjects from: Biology/Agricultural Science Technical Drawing, Basic Electronics/Basic Electricity, Auto Mechanics, Metal Work, Woodwork (for Civil Engineering Tech.), Further Mathematics English Language, Geography, Economics/Commerce. For Marine Engineering and Industrial Safety &amp; Environmental Engineering. 'O' Level pass in Biology is required. At least 'O' Level credit pass in English Language is required."
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "MARKETING-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Marketing",
+          "faculty": "General",
+          "track": "commercial",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English",
+            "Mathematics",
+            "Economics",
+            "Commerce",
+            "Financial Accounting",
+            "Government",
+            "Geography"
+          ],
+          "olevelRequirements": [
+            {
+              "subject": "English",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Mathematics",
+              "minGrade": 6,
+              "isMandatory": true
+            },
+            {
+              "subject": "Brochure requirement",
+              "minGrade": 6,
+              "isMandatory": false,
+              "note": "Five (5) SSC credit passes in English Language, not Literature in English and Mathematics and any three (3) subjects from the following: Economics/Commerce, Business Methods, Principles of Accounts, Literature in English Geography Office Practice Biology/Agricultural Science, Chemistry, Physics, History/Government Typewriting Shorthand"
+            }
+          ],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "QUANTITY-SURVEYING-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Quantity Surveying",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English"
+          ],
+          "olevelRequirements": [],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "BUILDING-TECHNOLOGY-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Building Technology",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English"
+          ],
+          "olevelRequirements": [],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "ARCHITECTURAL-TECHNOLOGY-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Architectural Technology",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English"
+          ],
+          "olevelRequirements": [],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-AND-VALUATION-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Estate Management And Valuation",
+          "faculty": "General",
+          "track": "science",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English"
+          ],
+          "olevelRequirements": [],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        },
+        {
+          "id": "PUBLIC-ADMINISTRATION-ABRAHAM-ADESANYA-POLYTECHNIC",
+          "name": "Public Administration",
+          "faculty": "General",
+          "track": "commercial",
+          "durationYears": 2,
+          "utmeSubjects": [
+            "English"
+          ],
+          "olevelRequirements": [],
+          "cutoffMerit": null,
+          "postUtmeType": "screening",
+          "postUtmeWeight": 0.4
+        }
+      ]
+    }
+  ]
+}

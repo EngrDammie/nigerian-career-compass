@@ -137,18 +137,8 @@ const CLICK_NEXT_PAGE = `(() => {
 await send('Page.enable')
 await send('Runtime.enable')
 console.log(`→ navigating ${URL_ARG}`)
-await send('Page.navigate', { url: URL_ARG })
 
-const deadline = Date.now() + READY_TIMEOUT_MS
-let ready = false
-while (Date.now() < deadline) {
-  if (await evaluate(`document.body.innerText.includes('View Details')`)) {
-    ready = true
-    break
-  }
-  await sleep(3000)
-}
-if (!ready) {
+if (!(await navigateAndWait())) {
   console.log('✗ programme list never rendered')
   ws.close()
   chrome.kill()
@@ -156,21 +146,60 @@ if (!ready) {
 }
 console.log('✓ programme list rendered')
 
-// Counts detail rows and how many already have requirement text.
+// Reports whether the most recently expanded row already has requirement text.
 const ROW_STATE = `(() => {
-  let total = 0
-  let filled = 0
+  let last = null
   for (const table of document.querySelectorAll('table')) {
     if (!/level requirements/i.test(table.querySelector('thead')?.innerText ?? '')) continue
     for (const tr of table.querySelectorAll('tbody tr')) {
       const tds = [...tr.querySelectorAll('td')]
-      if (tds.length < 4) continue
-      total++
-      if (tds[2].innerText.trim() || tds[3].innerText.trim()) filled++
+      if (tds.length >= 4) last = tds
     }
   }
-  return { total, filled }
+  if (!last) return { lastFilled: false, course: '' }
+  return {
+    lastFilled: Boolean(last[2].innerText.trim() || last[3].innerText.trim()),
+    course: last[0].innerText.trim(),
+  }
 })()`
+
+// Clicks the "View Details" button belonging to a specific course name.
+const clickCourse = (courseName) => `(() => {
+  const wanted = ${JSON.stringify(courseName)}.toLowerCase()
+  const btns = [...document.querySelectorAll('div')].filter(
+    (d) => d.textContent.trim() === 'View Details'
+  )
+  for (const b of btns) {
+    const course = (b.parentElement?.querySelector('p')?.textContent ?? '').trim().toLowerCase()
+    if (course === wanted) {
+      b.click()
+      return true
+    }
+  }
+  return false
+})()`
+
+/** Navigates to the institution page and waits for the programme list. */
+async function navigateAndWait() {
+  await send('Page.navigate', { url: URL_ARG })
+  const deadline = Date.now() + READY_TIMEOUT_MS
+  while (Date.now() < deadline) {
+    if (await evaluate(`document.body.innerText.includes('View Details')`)) return true
+    await sleep(3000)
+  }
+  return false
+}
+
+/** Waits until the last expanded row has requirement text (or times out). */
+async function waitForRow() {
+  const deadline = Date.now() + ROW_WAIT_MS
+  while (Date.now() < deadline) {
+    const { lastFilled } = (await evaluate(ROW_STATE)) ?? {}
+    if (lastFilled) return true
+    await sleep(2000)
+  }
+  return false
+}
 
 // Keeps the best (most complete) row per course name.
 const collected = new Map()
@@ -193,12 +222,7 @@ for (let listPage = 1; listPage <= MAX_LIST_PAGES; listPage++) {
     if (!clicked) break
 
     // Wait for the slow server to fill in this row's requirements.
-    const deadline = Date.now() + ROW_WAIT_MS
-    while (Date.now() < deadline) {
-      const { total, filled } = (await evaluate(ROW_STATE)) ?? { total: 0, filled: 0 }
-      if (total > 0 && filled === total) break
-      await sleep(2000)
-    }
+    await waitForRow()
 
     mergeRows(await evaluate(EXTRACT_ROWS))
     await evaluate(CLOSE_DETAILS)
@@ -214,7 +238,48 @@ for (let listPage = 1; listPage <= MAX_LIST_PAGES; listPage++) {
   await sleep(4000)
 }
 
-const rows = [...collected.values()]
+// ---- Retry pass ------------------------------------------------------
+// A row can come back empty because the server has no requirements for
+// that course, or because the capture failed. Retry each empty course
+// once on a freshly reloaded page, targeting it by name. Only courses
+// still empty afterwards are marked verifiedEmpty.
+const MAX_RETRIES = 10
+const isEmpty = (r) => !r.olevel && !r.subjects
+const toRetry = [...collected.values()].filter(isEmpty).map((r) => r.course).slice(0, MAX_RETRIES)
+const verifiedEmpty = new Set()
+
+for (const courseName of toRetry) {
+  console.log(`  ↻ retrying ${courseName}`)
+  if (!(await navigateAndWait())) break
+
+  let clicked = false
+  for (let p = 0; p < MAX_LIST_PAGES && !clicked; p++) {
+    clicked = await evaluate(clickCourse(courseName))
+    if (clicked) break
+    if (!(await evaluate(CLICK_NEXT_PAGE))) break
+    await sleep(4000)
+  }
+  if (!clicked) {
+    console.log('    ✗ button not found')
+    continue
+  }
+
+  await waitForRow()
+  mergeRows(await evaluate(EXTRACT_ROWS))
+  const row = collected.get(courseName)
+  if (row && !isEmpty(row)) {
+    console.log('    ✓ recovered')
+  } else {
+    verifiedEmpty.add(courseName)
+    console.log('    ✗ still empty after retry (no requirements on the server)')
+  }
+  await evaluate(CLOSE_DETAILS)
+}
+
+const rows = [...collected.values()].map((r) => ({
+  ...r,
+  ...(verifiedEmpty.has(r.course) ? { verifiedEmpty: true } : {}),
+}))
 const outPath = join(outDir, `${slug}.json`)
 writeFileSync(outPath, JSON.stringify(rows, null, 2) + '\n')
 console.log(`✓ saved ${rows.length} course rows -> ${outPath}`)
